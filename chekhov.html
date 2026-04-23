@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>А.П. Чехов — ACY-Pushkin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            line-height: 1.5;
+            min-height: 100vh;
+            background-color: #FFFBF5;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #6b21a5;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .intro-overlay.hide {
+            transform: scale(0.95);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .intro-logo {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -1px;
+            animation: introPulse 1.2s ease-out;
+        }
+
+        .intro-logo .acy-intro { color: #fbbf24; }
+        .intro-logo .pushkin-intro { color: white; }
+
+        @keyframes introPulse {
+            0% { transform: scale(0.9); opacity: 0; letter-spacing: 20px; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; letter-spacing: -1px; }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 28px;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            margin: 20px 0 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8b5cf6, #d6b450);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #2c2c2c;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #d6b450;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+
+        .hero-text {
+            flex: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-years {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #8b5cf6;
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #d6b450;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-photo {
+            flex: 1;
+            text-align: center;
+            opacity: 1;
+transition: opacity 0.3s ease;
+        }
+
+        .hero-photo img {
+            max-width: 100%;
+            border-radius: 50%;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+            border: 3px solid #d6b450;
+            background: white;
+        }
+
+        body.scrolled .hero-photo {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .bio-card {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Светло-зелёный (мятный) мазок для Чехова */
+        .bio-card::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle at 30% 40%, rgba(74, 222, 128, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bio-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(ellipse at 70% 90%, rgba(74, 222, 128, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bio-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .bio-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .bio-card h2 {
+            font-size: 1.8rem;
+            color: #1a1a2e;
+            margin-bottom: 24px;
+            border-left: 4px solid #d6b450;
+            padding-left: 20px;
+        }
+
+        .bio-card p {
+            font-size: 1.05rem;
+            color: #2c2c2e;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .fact-card {
+            background: #f8f8fc;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #d6b450;
+        }
+
+        .dates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 30px 0;
+        }
+
+        .date-item {
+            background: #f8f8fc;
+            border-radius: 20px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .date-year {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #d6b450;
+        }
+
+        .footer-cube {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 24px;
+            margin: 40px 0 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-cube a {
+            color: #8b5cf6;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        @media (max-width: 700px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text h1 { font-size: 2.4rem; }
+            .hero-years { font-size: 1.5rem; }
+            .navbar { flex-direction: column; border-radius: 28px; }
+            .bio-card { padding: 24px; }
+            .bio-card h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="intro-overlay" id="introOverlay">
+    <div class="intro-logo">
+        <span class="acy-intro">ACY-</span><span class="pushkin-intro">Pushkin</span>
+    </div>
+</div>
+
+<div class="container">
+    <div class="navbar">
+        <div class="logo">ACY-Pushkin</div>
+        <div class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="#bio">Биография</a>
+<a href="#facts">Факты</a>
+            <a href="#legacy">Наследие</a>
+            <a href="#dates">Даты</a>
+        </div>
+    </div>
+
+    <!-- ШАПКА -->
+    <div class="hero" id="heroBlock">
+        <div class="hero-text">
+            <h1>Антон Павлович<br>Чехов</h1>
+            <div class="hero-years">1860 – 1904</div>
+            <div class="hero-subtitle">«Врач, писатель, человек с чистой совестью»</div>
+        </div>
+        <div class="hero-photo" id="heroPhoto">
+            <img src="chekhov.jpg" alt="А.П. Чехов" onerror="this.src='https://via.placeholder.com/200x200?text=Чехов'">
+        </div>
+    </div>
+
+    <!-- БИОГРАФИЯ -->
+    <div id="bio" class="bio-card">
+        <h2>Кто он такой на самом деле?</h2>
+        <p>Антон Павлович Чехов — самый неожиданный русский классик. Он не писал огромных романов, как Толстой или Достоевский. Его стихия — короткий рассказ. Но эти рассказы изменили мировую литературу. Чехов научил писать кратко, точно, без лишних слов. Он сказал: «Краткость — сестра таланта». И сам следовал этому правилу.</p>
+        <p>Чехов был врачом по образованию. Он говорил: «Медицина — моя законная жена, а литература — любовница». Он лечил бедных бесплатно, строил школы, собирал книги для библиотек, боролся с эпидемиями. И при этом писал рассказы, которые знает весь мир.</p>
+        <p>Он умел смеяться. Его ранние рассказы — это фейерверк юмора, водевилей, смешных сценок. А потом пришла грусть. Он написал пьесы, которые до сих пор идут в театрах всего мира: «Чайка», «Три сестры», «Вишнёвый сад». Это пьесы о тоске по лучшей жизни, о несбывшихся надеждах, о красоте, которую мы не умеем ценить.</p>
+    </div>
+
+    <div class="bio-card">
+        <h2>Детство. Таганрог. Лавка. Церковный хор</h2>
+        <p>Антон Павлович Чехов родился <strong>29 января (17 января по старому стилю) 1860 года</strong> в Таганроге, на юге России. Отец, Павел Егорович, был купцом третьей гильдии, держал бакалейную лавку. Мать, Евгения Яковлевна, была дочерью купца, женщиной тихой, набожной, очень доброй.</p>
+        <p>Семья была большая: пять сыновей и одна дочь. Жили бедно. Лавка приносила мало дохода. Отец был человеком властным, религиозным до фанатизма. Он заставлял детей петь в церковном хоре, работать в лавке с раннего утра до ночи. Антон вспоминал: «В детстве у меня не было детства».</p>
+        <div class="fact-card">
+            <strong>📖 Интересный факт:</strong> Павел Егорович был самодуром, но любил искусство. Он играл на скрипке, хорошо рисовал, любил театр. Именно он привил детям любовь к музыке и сцене. Антон был самым младшим из сыновей, но самым талантливым.
+        </div>
+        <p>В 1876 году случилась катастрофа. Отец разорился, бежал от кредиторов в Москву. Семья уехала. Антон остался в Таганроге один — ему было 16 лет. Он жил впроголодь, давал уроки, отправлял деньги в Москву. Этот опыт сделал его сильным, самостоятельным, научил выживать.</p>
+        <div class="fact-card">
+            <strong>📖 Интересный факт:</strong> Оставшись один, Чехов ходил в городской театр, смотрел всё подряд. Он полюбил театр навсегда. Позже он скажет: «Таганрогский театр — моя alma mater».
+        </div>
+    </div>
+
+    <div class="bio-card">
+        <h2>Москва. Медицина. Первые рассказы</h2>
+        <p>В 1879 году Чехов сдал экзамены и поступил на медицинский факультет Московского университета. Семья жила в Москве бедно, ютилась в подвале. Антон помогал всем: писал рассказы для юмористических журналов, подписываясь псевдонимами. Самый известный — Антоша Чехонте.</p>
+        <p>Он писал быстро, много, смешно. Рассказы покупали охотно. Денег хватало, чтобы кормить семью, платить за учёбу. В 1884 году он окончил университет, стал уездным врачом. Лечил крестьян в Воскресенске (ныне Истра), ездил по вызовам, вёл приём. Работа была тяжёлая, денег почти не платили.</p>
+        <div class="fact-card">
+<strong>📖 Интересный факт:</strong> Чехов был прекрасным врачом. Он говорил: «Я лечу и пишу — это мои две страсти». Пациенты его любили. Он никогда не брал денег с бедных. В его доме в Мелихове всегда была бесплатная амбулатория.
+        </div>
+        <p>В 1880-е годы он писал юмористические рассказы: «Смерть чиновника», «Хамелеон», «Толстый и тонкий». Это была сатира на человеческую глупость и трусость. Их читала вся Россия.</p>
+    </div>
+
+    <div class="bio-card">
+        <h2>Мелихово. Зрелость. Сахалин</h2>
+        <p>В 1892 году Чехов купил имение Мелихово под Москвой. Здесь он прожил семь лет. Здесь он стал настоящим хозяином: построил школы для крестьянских детей (три школы!), открыл медицинский пункт, сажал деревья, лечил больных во время холеры, помогал голодающим.</p>
+        <div class="fact-card">
+            <strong>📖 Интересный факт:</strong> В Мелихове Чехов построил школу, сам выбирал кирпичи, следил за строительством. Когда школу открыли, крестьяне преподнесли ему хлеб-соль. Он плакал.
+        </div>
+        <p>В 1890 году Чехов совершил поступок, который потряс современников. Он поехал на остров Сахалин — место каторги и ссылки. Путь был долгий и опасный: через Сибирь, на лошадях, по бездорожью. На Сахалине он провёл три месяца, переписал всех каторжников, беседовал с ними, изучал их быт.</p>
+        <p>Результатом стала книга «Остров Сахалин» — публицистическое исследование, которое потрясло Россию. Чехов показал, в каких нечеловеческих условиях живут заключённые. После выхода книги начались реформы.</p>
+        <div class="fact-card">
+            <strong>📖 Интересный факт:</strong> На Сахалине Чехов заболел туберкулёзом. Болезнь, которая потом его убьёт, началась именно там. Он кашлял кровью, но не жаловался.
+        </div>
+    </div>
+
+    <div class="bio-card">
+        <h2>Театр. «Чайка». Скандал и триумф</h2>
+        <p>В середине 1890-х Чехов всё больше писал для театра. В 1896 году состоялась премьера «Чайки» в Александринском театре в Петербурге. Пьеса провалилась. Зал шикал, актёры не понимали, что играть. Чехов ушёл за кулисы и сказал: «Ничего, пусть. Всё равно через два года эта пьеса будет идти на всех сценах».</p>
+        <p>Так и случилось. В 1898 году «Чайку» поставил Московский Художественный театр (МХТ) Станиславского и Немировича-Данченко. Успех был оглушительным. Чайка стала эмблемой театра. Чехов нашёл свою сцену.</p>
+        <div class="fact-card">
+            <strong>📖 Интересный факт:</strong> Чехов был влюблён в актрису МХТ Ольгу Книппер. Она играла в его пьесах. Они переписывались, виделись редко. В 1901 году они поженились. Брак был странным: он жил в Ялте (нуждался в тепле), она — в Москве (играла в театре). Они любили друг друга до конца.
+        </div>
+        <p>За «Чайкой» последовали «Дядя Ваня», «Три сестры», «Вишнёвый сад». Каждая пьеса становилась событием. Чехов создал новый театр — театр подтекста, где главное не слова, а то, что между слов. Станиславский говорил: «Чехов — это необъятное небо, которое нельзя измерить обычными мерками».</p>
+    </div>
+
+    <div class="bio-card">
+        <h2>Ялта. Болезнь. Последние годы</h2>
+        <p>Туберкулёз прогрессировал. Врачи велели Чехову жить на юге. В 1898 году он купил участок в Ялте, построил дом. Здесь он принимал гостей: приезжали Горький, Бунин, Куприн, Рахманинов, Шаляпин. Ялтинский дом Чехова стал центром культурной жизни.</p>
+        <p>Но здоровье ухудшалось. Он кашлял, задыхался, терял силы. Но продолжал работать. В Ялте он написал «Вишнёвый сад» — свою последнюю пьесу. Она вышла в 1904 году.</p>
+        <div class="fact-card">
+            <strong>📖 Интересный факт:</strong> Чехов не любил Ялту. Он называл её «тюрьмой». Ему хотелось в Москву, в Мелихово, но врачи запрещали. Он писал Ольге Книппер: «Я устал, я болен, я хочу домой».
+        </div>
+        <p>В мае 1904 года Чехов уехал в Германию, в курортный город Баденвайлер. Врачи надеялись, что климат поможет. Но было поздно.</p>
+    </div>
+<div class="bio-card">
+        <h2>Смерть. Последний бокал шампанского</h2>
+        <p>Ночь на <strong>15 июля (2 июля по старому стилю) 1904 года</strong>. Чехов проснулся, позвал врача. Тот предложил отправить за шампанским. Чехов сказал: «Давно я не пил шампанского». Выпил бокал, лёг на левый бок и умер. Ему было 44 года.</p>
+        <p>Его последние слова, сказанные по-немецки врачу: «Ich sterbe» («Я умираю»).</p>
+        <div class="fact-card">
+            <strong>📖 Интересный факт:</strong> Чехов умер тихо, без мучений, как и хотел. В своих письмах он часто писал: «Хочу умереть тихо, по-чеховски». Его желание сбылось.
+        </div>
+        <p>Тело Чехова перевезли в Москву. Похороны были скромными, не пышными. Он не любил шума. Могила его на Новодевичьем кладбище. Рядом — могила Станиславского.</p>
+    </div>
+
+    <!-- ИНТЕРЕСНЫЕ ФАКТЫ -->
+    <div id="facts" class="bio-card">
+        <h2>Интересные факты, которые вы могли не знать</h2>
+        <div class="fact-card">👔 <strong>Чехов был красив.</strong> Современники говорили, что он был похож на английского лорда: высокий, стройный, с тёмными глазами, с пенсне. Женщины его обожали.</div>
+        <div class="fact-card">🏫 <strong>Он был филантропом.</strong> Построил три школы, библиотеку, дороги в Мелихове. Лечил крестьян бесплатно. Помогал голодающим. Собирал книги для Таганрогской библиотеки. Никогда об этом не писал, не хвастался.</div>
+        <div class="fact-card">🐕 <strong>Чехов обожал животных.</strong> У него в доме жили мангусты, таксы, кошки. Особенно он любил такс: Брома Исаича и Хину Марковну. Писал о них в письмах с нежностью.</div>
+        <div class="fact-card">🌹 <strong>Он был садовником.</strong> В Мелихове и Ялте он сажал деревья, цветы, розы. Говорил: «Если каждый человек на куске земли своей сделал бы всё, что он может, как прекрасна была бы земля наша».</div>
+        <div class="fact-card">✨ <strong>Чехов ненавидел пошлость.</strong> Он говорил: «В человеке всё должно быть прекрасно: и лицо, и одежда, и душа, и мысли». Сам следовал этому правилу.</div>
+        <div class="fact-card">🎓 <strong>Он был очень скромным.</strong> Когда его избрали почётным академиком, он был счастлив. Но когда в 1902 году Николай II отменил избрание Горького, Чехов в знак протеста сложил с себя звание академика.</div>
+        <div class="fact-card">📖 <strong>Чехов не писал романов.</strong> Он считал, что писать романы — это долго и скучно. Его стихия — короткий рассказ. Но эти рассказы — шедевры.</div>
+        <div class="fact-card">💊 <strong>Он был врачом до конца.</strong> Даже когда писал «Вишнёвый сад», к нему приходили больные. Он никому не отказывал. В Ялте его дом называли «бесплатной лечебницей».</div>
+        <div class="fact-card">🐕‍🦺 <strong>Чехов боялся собак.</strong> Как ни странно, он панически боялся больших собак. В детстве его покусала собака, и страх остался на всю жизнь.</div>
+        <div class="fact-card">✈️ <strong>Он был путешественником.</strong> Побывал на Сахалине, в Италии, Франции, Германии, Австрии. Но больше всего любил Россию. Говорил: «Россия — это огромная страна, и в ней есть всё».</div>
+        <div class="fact-card">💪 <strong>Чехов никогда не жаловался на болезнь.</strong> Он кашлял кровью, задыхался, но в письмах писал: «Я здоров, я чувствую себя прекрасно». Только самые близкие знали, как он болен.</div>
+    </div>
+
+    <!-- НАСЛЕДИЕ -->
+    <div id="legacy" class="bio-card">
+        <h2>Наследие</h2>
+        <p>Чехов оставил нам:</p>
+        <ul style="margin-left: 30px; margin-bottom: 20px;">
+            <li>📖 Сотни рассказов — от смешных до трагических: «Степь», «Палата № 6», «Человек в футляре», «Дама с собачкой», «Студент».</li>
+            <li>📖 Четыре великие пьесы — «Чайка», «Дядя Ваня», «Три сестры», «Вишнёвый сад».</li>
+            <li>📖 «Остров Сахалин» — документальную книгу, изменившую отношение к каторге.</li>
+            <li>📖 Тысячи писем — мудрые, смешные, грустные, полные любви к жизни.</li>
+</ul>
+        <p>Чехов — самый современный русский классик. Его герои говорят как мы, чувствуют как мы. Он не даёт ответов, он задаёт вопросы. И каждый читатель отвечает на них сам.</p>
+    </div>
+
+    <!-- ОСНОВНЫЕ ДАТЫ -->
+    <div id="dates" class="bio-card">
+        <h2>Основные даты жизни</h2>
+        <div class="dates-grid">
+            <div class="date-item"><div class="date-year">1860</div><div class="date-event">Рождение в Таганроге</div></div>
+            <div class="date-item"><div class="date-year">1876</div><div class="date-event">Разорение отца, переезд семьи в Москву</div></div>
+            <div class="date-item"><div class="date-year">1879</div><div class="date-event">Поступление на медицинский факультет Московского университета</div></div>
+            <div class="date-item"><div class="date-year">1884</div><div class="date-event">Окончание университета, начало врачебной практики</div></div>
+            <div class="date-item"><div class="date-year">1890</div><div class="date-event">Поездка на Сахалин</div></div>
+            <div class="date-item"><div class="date-year">1892</div><div class="date-event">Покупка имения Мелихово</div></div>
+            <div class="date-item"><div class="date-year">1896</div><div class="date-event">Премьера «Чайки» в Петербурге (провал)</div></div>
+            <div class="date-item"><div class="date-year">1898</div><div class="date-event">Успех «Чайки» в МХТ, знакомство с Ольгой Книппер</div></div>
+            <div class="date-item"><div class="date-year">1899</div><div class="date-event">Переезд в Ялту (по болезни)</div></div>
+            <div class="date-item"><div class="date-year">1901</div><div class="date-event">Женитьба на Ольге Книппер</div></div>
+            <div class="date-item"><div class="date-year">1904</div><div class="date-event">Премьера «Вишнёвого сада», смерть в Баденвайлере</div></div>
+        </div>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <div class="footer-cube">
+        <p>© 2025 ACY-Pushkin — популяризация эпохи русской литературы через Web3</p>
+        <p style="margin-top: 12px;">
+            <a href="https://t.me/+0btF_SG6XXsyODEy" target="_blank">Telegram-канал</a> | 
+            <a href="https://max.ru/join/vj6MUjsH6hwTNCNC4tvce_ZY4S1yIqZPFqQMCtivCN0" target="_blank">Max Messenger</a>
+        </p>
+    </div>
+</div>
+
+<script>
+    const intro = document.getElementById('introOverlay');
+    setTimeout(() => {
+        intro.classList.add('hide');
+        setTimeout(() => {
+            intro.style.display = 'none';
+        }, 600);
+    }, 1200);
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            document.body.classList.add('scrolled');
+        } else {
+            document.body.classList.remove('scrolled');
+        }
+    });
+</script>
+</body>
+</html>
+
